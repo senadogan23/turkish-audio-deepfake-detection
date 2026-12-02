@@ -1,3 +1,15 @@
+# Audio data and model files are not stored in this repository
+data/
+models/
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.pt
+*.pth
+*.onnx
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
