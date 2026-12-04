@@ -19,6 +19,24 @@ Modern voice-cloning models can imitate a person's voice from only a few seconds
 | API | FastAPI service returning the probability that a recording is synthetic |
 | Mobile app | Flutter app to record or upload audio and view the result |
 
+## Dataset
+
+**Real speech:** [Mozilla Common Voice](https://commonvoice.mozilla.org) Scripted Speech 27.0 – Turkish (CC0-1.0)
+
+| | |
+|---|---|
+| Validated clips | 120,474 |
+| Speakers | 1,719 |
+| Total duration | ~128 hours |
+| Average clip length | 3.8 s |
+
+The data is highly imbalanced: the most active speaker contributed ~16% of all clips and the top 10 speakers ~56%. Therefore:
+
+- Train/validation/test splits will be **speaker-disjoint** (no speaker appears in more than one split)
+- The number of clips per speaker will be capped to keep the dataset diverse
+- Very short clips will be filtered out
+
+*Synthetic speech will be generated from these speakers' reference clips (in progress).*
 ## Roadmap
 
 - [x] Project proposal approved
